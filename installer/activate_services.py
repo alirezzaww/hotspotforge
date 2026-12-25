@@ -1,4 +1,5 @@
 CORE_SERVICES = (
+    "hotspotforge-vpn-guard.service",
     "postgresql.service",
     "strongswan-starter.service",
     "xl2tpd.service",

@@ -52,7 +52,7 @@ with tempfile.TemporaryDirectory() as temporary:
             approved={"etc/ipsec.conf"},
             apply_ownership=True,
             transaction=tx
-        ) == 58
+        ) == 65
 
     def directories(tx):
         assert install_directories(tx, root) == 8

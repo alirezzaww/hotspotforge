@@ -66,5 +66,12 @@
   "installer": {
     "source": "installer/",
     "status": "staging_and_rollback_passed"
+  },
+  "vpn_guard": {
+    "source": "services/hotspotforge-vpn-guard.py",
+    "status": "isolated_linux_integration_passed",
+    "policy": "services/vpn_guard_policy.py",
+    "systemd": "structural_validation_passed",
+    "production_startup": "not_validated"
   }
 }

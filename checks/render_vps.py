@@ -11,6 +11,9 @@ from routeros_config import validate, SECRET_KEYS
 
 ROOT = Path(__file__).resolve().parents[1]
 
+sys.path.insert(0, str(ROOT))
+from services.vpn_guard_policy import render_restore
+
 PATTERN = re.compile(r"\{\{([A-Z0-9_]+)\}\}")
 
 FILES = {
@@ -29,8 +32,6 @@ FILES = {
     "vpn/chap-secrets.template":
         "vpn/chap-secrets",
 
-    "firewall/vpn-guard.rules.template":
-        "firewall/vpn-guard.rules",
 }
 
 
@@ -55,6 +56,11 @@ def render(config, secrets, output):
             raise ValueError("Unresolved VPS placeholder")
 
         rendered[destination] = result
+
+    rendered["firewall/vpn-guard.rules"] = render_restore(
+        values["ROUTER_VPN_IP"],
+        values["RADIUS_SERVER_IP"]
+    )
 
     output = Path(output)
 

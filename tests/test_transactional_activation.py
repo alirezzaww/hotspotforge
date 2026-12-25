@@ -49,6 +49,32 @@ class TransactionalActivationTests(unittest.TestCase):
             lambda unit: unit in self.active,
         )
 
+    def test_guard_failure_rolls_back(self):
+        self.active.clear()
+
+        with self.assertRaises(RuntimeError):
+            activate_transactional(
+                self.tx,
+                self.executor,
+                lambda unit: False,
+                True,
+                lambda unit: unit in self.active
+            )
+
+        self.assertEqual(self.active, set())
+        self.assertEqual(self.tx.state, "rolled-back")
+
+        started = [
+            command[2]
+            for command in self.calls
+            if command[1] == "start"
+        ]
+
+        self.assertEqual(
+            started,
+            ["hotspotforge-vpn-guard.service"]
+        )
+
     def test_commit(self):
         self.activate()
         self.tx.commit()

@@ -48,4 +48,7 @@ docker build -f tests/integration/ubuntu/Dockerfile -t hotspotforge-ubuntu:test 
 echo "=== Running isolated E2E tests ==="
 bash tests/integration/ubuntu/run_e2e.sh
 
+echo "=== Running isolated VPN Guard tests ==="
+bash tests/integration/ubuntu/run_vpn_guard.sh
+
 echo "ALL HOTSPOTFORGE FULL LAB TESTS PASSED"

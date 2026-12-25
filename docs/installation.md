@@ -27,6 +27,10 @@ Inspect the available builder options:
 The builder prepares deployment configuration and
 credentials. Generated bundles must be kept private.
 
+The current bundle contains 65 managed files, including
+the VPN Guard runtime, shared policy, environment file,
+systemd unit and service dependency drop-ins.
+
 ## Production installation
 
 Inspect the proposed installation plan:

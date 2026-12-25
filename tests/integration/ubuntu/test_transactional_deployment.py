@@ -19,7 +19,7 @@ bundle = Path("/tmp/hf-deployment")
 inventory = expected_inventory()
 
 assert bundle.is_dir()
-assert len(inventory) == 58
+assert len(inventory) == 65
 
 with tempfile.TemporaryDirectory(
     prefix="hf-transaction-test-"
@@ -37,7 +37,7 @@ with tempfile.TemporaryDirectory(
         apply_ownership=True
     )
 
-    assert count == 58
+    assert count == len(inventory)
 
     for name, metadata in inventory.items():
         target = root / name
@@ -54,7 +54,7 @@ with tempfile.TemporaryDirectory(
 
         assert checksum(target) == checksum(bundle / name)
 
-    print("PASS: All 58 real files verified")
+    print("PASS: All 65 real files verified")
     print("PASS: Linux UID, GID and permissions verified")
 
     root = base / "failure"

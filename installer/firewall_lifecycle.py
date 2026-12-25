@@ -4,7 +4,10 @@ import subprocess
 from pathlib import Path
 
 
-CHAIN = "HF-VPN-GUARD"
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from services.vpn_guard_policy import CHAIN, build_rules
 
 
 def install_firewall(transaction, router_ip, server_ip):
@@ -37,39 +40,7 @@ def install_firewall(transaction, router_ip, server_ip):
     if CHAIN in before:
         raise RuntimeError("Existing firewall chain")
 
-    rules = [
-        [
-            "-p", "udp", "--dport", "1701",
-            "-m", "policy", "--dir", "in",
-            "--pol", "ipsec", "--mode", "transport",
-            "-j", "RETURN"
-        ],
-        [
-            "-p", "udp", "--dport", "1701",
-            "-j", "DROP"
-        ],
-        [
-            "-i", "ppp+", "-s", router + "/32",
-            "-d", server + "/32",
-            "-p", "udp", "-m", "multiport",
-            "--dports", "1812,1813",
-            "-j", "RETURN"
-        ],
-        [
-            "-p", "udp", "-m", "multiport",
-            "--dports", "1812,1813",
-            "-j", "DROP"
-        ],
-        [
-            "-i", "lo", "-p", "tcp",
-            "--dport", "5432", "-j", "RETURN"
-        ],
-        [
-            "-p", "tcp", "--dport", "5432",
-            "-j", "DROP"
-        ],
-        ["-j", "RETURN"]
-    ]
+    rules = build_rules(router, server)
 
     state = {
         "created": False,
