@@ -1,0 +1,11 @@
+auth
+require-mschap-v2
+refuse-pap
+refuse-eap
+refuse-chap
+refuse-mschap
+nodefaultroute
+mtu 1320
+mru 1320
+lcp-echo-interval 30
+lcp-echo-failure 4

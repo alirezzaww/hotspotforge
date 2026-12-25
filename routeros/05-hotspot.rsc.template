@@ -1,0 +1,22 @@
+# HotspotForge - Centralized HotSpot configuration
+# Keep disabled until VPN, RADIUS and firewall are ready.
+
+/ip hotspot profile
+add name=hf-hotspot hotspot-address={{GUEST_GATEWAY}} dns-name="{{HOTSPOT_DNS_NAME}}" html-directory=hotspot login-by=https ssl-certificate="{{HOTSPOT_CERTIFICATE}}" https-redirect=no use-radius=yes radius-accounting=yes radius-interim-update=5m nas-port-type=wireless-802.11
+
+/ip hotspot user profile
+add name=hf-voucher shared-users=1 add-mac-cookie=no idle-timeout=5m keepalive-timeout=2m
+
+/ip hotspot user profile
+set [find name=default] shared-users=1 add-mac-cookie=no idle-timeout=5m keepalive-timeout=2m
+
+/ip hotspot
+add name=hf-hotspot interface=bridgeGuest address-pool=none profile=hf-hotspot disabled=yes
+
+# No local customer vouchers.
+# RADIUS supplies session timeout, quota and rate limit.
+
+# Requires a trusted TLS certificate matching HOTSPOT_DNS_NAME.
+# Certificate and private key must be provisioned separately.
+# Never enable HTTP-PAP as an automatic fallback.
+# Keep the HotSpot disabled until TLS and RADIUS are verified.

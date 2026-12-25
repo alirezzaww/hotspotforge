@@ -1,0 +1,12 @@
+[global]
+port = 1701
+
+[lns default]
+ip range = {{ROUTER_VPN_IP}}
+local ip = {{RADIUS_SERVER_IP}}
+require chap = no
+refuse pap = yes
+require authentication = yes
+name = hotspotforge
+pppoptfile = /etc/ppp/options.hotspotforge
+length bit = yes

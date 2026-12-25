@@ -1,0 +1,20 @@
+# HotspotForge - Dedicated IPsec transport
+# RouterOS 6.49.x
+# Development template - hardware validation pending.
+
+/ip ipsec profile
+add name=hf-ipsec hash-algorithm=sha256 enc-algorithm=aes-256 dh-group=modp2048 lifetime=1d
+
+/ip ipsec proposal
+add name=hf-ipsec auth-algorithms=sha256 enc-algorithms=aes-256-cbc pfs-group=modp2048 lifetime=30m
+
+/ip ipsec peer
+add name=hf-ipsec address={{VPN_SERVER}}/32 exchange-mode=main profile=hf-ipsec passive=no disabled=yes
+
+/ip ipsec identity
+add peer=hf-ipsec auth-method=pre-shared-key secret="{{VPN_IPSEC_SECRET}}" generate-policy=no
+
+/ip ipsec policy
+add peer=hf-ipsec src-address=0.0.0.0/0 dst-address={{VPN_SERVER}}/32 protocol=udp dst-port=1701 tunnel=no action=encrypt level=require proposal=hf-ipsec disabled=yes
+
+# Activate only after the firewall and VPS are ready.

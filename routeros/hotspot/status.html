@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HotspotForge - You are connected</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main class="card">
+<div class="brand">HotspotForge</div>
+<h1>You are connected</h1>
+
+<div class="connected">Internet access active</div>
+
+<dl class="stats">
+    <dt>Voucher</dt>
+    <dd>$(username)</dd>
+
+    <dt>Current session duration</dt>
+    <dd>$(uptime)</dd>
+
+    <dt>Uploaded this session</dt>
+    <dd>$(bytes-in-nice)</dd>
+
+    <dt>Downloaded this session</dt>
+    <dd>$(bytes-out-nice)</dd>
+</dl>
+
+<p class="notice">
+Usage shown here is for the current session,
+not the total remaining voucher allowance.
+</p>
+
+<form action="$(link-logout)" method="post">
+    <input type="hidden" name="erase-cookie" value="on">
+    <button type="submit">Disconnect</button>
+</form>
+
+<footer>Powered by HotspotForge</footer>
+</main>
+</body>
+</html>

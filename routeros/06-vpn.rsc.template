@@ -1,0 +1,14 @@
+# HotspotForge - L2TP/IPsec client
+# Target: RouterOS 6.49.x
+# Enable only after VPS configuration is ready.
+
+/interface l2tp-client
+add name=hf-vpn connect-to={{VPN_SERVER}} user="{{VPN_USERNAME}}" password="{{VPN_PASSWORD}}" use-ipsec=no allow=mschap2 max-mtu=1320 max-mru=1320 add-default-route=no dial-on-demand=no disabled=yes
+
+# Customer internet traffic must not use the VPN.
+# RADIUS and recovery traffic use the tunnel.
+# Tunnel addresses are assigned by the VPS.
+
+# Requires the dedicated IPsec policy.
+# Never enable L2TP without encryption enforcement.
+# Install the VPN kill switch before activation.

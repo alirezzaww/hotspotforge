@@ -1,0 +1,50 @@
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*.log
+*.sqlite*
+*.dump
+*.backup
+*.bak
+.DS_Store
+__pycache__/
+*.pyc
+node_modules/
+vendor/
+private/
+secrets/
+
+# Generated lab SQL and logs
+lab/generated/
+*.log
+
+# Private historical source material
+/reference/
+/radius/auth.conf
+/radius/accounting.conf
+
+# Recovery port pending sanitization
+/services/recovery-portability-audit.json
+
+# Generated deployment credentials and backups
+*.password
+*.pgpass
+*.dump.sha256
+*.hash
+/generated/
+/staging/
+/backups/
+/installer-output/
+
+*.tar.gz
+.hf-*/
+private-staging/
+installer-output/
+deployment-output/
+deployment-manifest.json

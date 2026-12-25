@@ -1,0 +1,28 @@
+
+/* Receipt/card formatting is visual only; no user, quota or deadline is changed. */
+@media screen {
+ body.print-page .voucher-grid{margin-inline:auto;justify-content:center;gap:18px}
+ body.print-page .voucher{background:#fff;color:#111}
+}
+@media print {
+ html,body{margin:0!important;padding:0!important;background:#fff!important;color:#000!important}
+ main,.issued{max-width:none!important;margin:0!important;padding:0!important}
+ .voucher,.voucher p,.voucher span,.voucher strong{color:#000!important;background:transparent!important}
+ .voucher{box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}
+ .no-print,.print-help,.copy-button{display:none!important}
+}
+
+body[data-paper="business"] .voucher-grid{display:grid;grid-template-columns:repeat(2,85mm);gap:8mm;max-width:100%}
+body[data-paper="business"] .voucher{width:85mm;height:55mm;padding:3mm;border-radius:2mm;border:1px dashed #777;overflow:hidden;box-sizing:border-box}
+body[data-paper="business"] .voucher-top{font-size:7pt;line-height:1.3;gap:4px}
+body[data-paper="business"] .voucher-caption{display:none}
+body[data-paper="business"] .credential{padding:2px 0;gap:5px;line-height:1.3}
+body[data-paper="business"] .credential span{font-size:7pt}
+body[data-paper="business"] .credential strong{font-size:13pt;line-height:1.3;letter-spacing:.3px}
+body[data-paper="business"] .voucher-instruction{font-size:7pt;line-height:1.4;padding-top:3px;margin-top:4px}
+body[data-paper="business"] .portal{font-size:8pt;line-height:1.3;margin:4px 0}
+body[data-paper="business"] .fineprint{font-size:6.5pt;line-height:1.4}
+body[data-paper="business"] .disabled-label{font-size:6.5pt;line-height:1.2;margin-top:3px;font-weight:bold}
+body[data-paper="business"] .copy-button{display:none}
+@media(max-width:760px){body[data-paper="business"] .voucher-grid{grid-template-columns:85mm}}
+@media print{@page{size:A4;margin:12mm}body[data-paper="business"] .voucher-grid{grid-template-columns:repeat(2,85mm);gap:8mm}}

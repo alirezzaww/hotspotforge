@@ -1,0 +1,22 @@
+name: hotspotforge-v04-lab
+services:
+  postgres:
+    image: postgres:14
+    environment:
+      POSTGRES_USER: hf_lab_admin
+      POSTGRES_PASSWORD: hf_local_test_only
+      POSTGRES_DB: hf_schema_test
+    networks:
+      - isolated
+    volumes:
+      - hf_v04_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hf_lab_admin -d hf_schema_test"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+networks:
+  isolated:
+    internal: true
+volumes:
+  hf_v04_pgdata:

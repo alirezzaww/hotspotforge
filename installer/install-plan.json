@@ -1,0 +1,34 @@
+{
+  "target": "Ubuntu 22.04 LTS",
+  "installation_type": "fresh-server",
+  "paths": {
+    "application": "/opt/hotspotforge",
+    "configuration": "/etc/hotspotforge",
+    "state": "/var/lib/hotspotforge",
+    "backup": "/var/lib/hotspotforge-backup"
+  },
+  "service_users": [
+    "hotspotforge-panel",
+    "hotspotforge-recovery",
+    "hotspotforge-evidence",
+    "hotspotforge-monitor",
+    "hotspotforge-backup"
+  ],
+  "phases": [
+    "preflight",
+    "dependencies",
+    "configuration-staging",
+    "service-accounts",
+    "database",
+    "vpn",
+    "firewall",
+    "freeradius",
+    "management-panel",
+    "certificates",
+    "background-services",
+    "verification"
+  ],
+  "recovery_apply_default": false,
+  "automatic_backup_deletion": false,
+  "overwrite_existing_installation": false
+}

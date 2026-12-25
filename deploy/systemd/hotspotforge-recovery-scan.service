@@ -1,0 +1,27 @@
+[Unit]
+Description=HotspotForge restricted recovery scanner
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=hotspotforge-recovery
+Group=hotspotforge-recovery
+WorkingDirectory=/opt/hotspotforge/services
+EnvironmentFile=/etc/hotspotforge/recovery.env
+ExecStart=/usr/bin/python3 /opt/hotspotforge/services/hotspotforge-recovery-scan.py
+TimeoutStartSec=30
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET
+CapabilityBoundingSet=
+UMask=0077
+StandardOutput=journal
+StandardError=journal

@@ -1,0 +1,21 @@
+# HotspotForge PostgreSQL 14 settings
+
+listen_addresses = '127.0.0.1'
+port = 5432
+
+password_encryption = 'scram-sha-256'
+
+max_connections = 50
+shared_buffers = '128MB'
+work_mem = '4MB'
+maintenance_work_mem = '64MB'
+
+timezone = 'UTC'
+log_timezone = 'UTC'
+
+log_connections = on
+log_disconnections = on
+log_statement = 'none'
+log_min_duration_statement = 1000
+
+autovacuum = on

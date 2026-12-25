@@ -1,0 +1,9 @@
+{
+    admin off
+    skip_install_trust
+}
+
+https://localhost:8443 {
+    tls internal
+    reverse_proxy php:8080
+}

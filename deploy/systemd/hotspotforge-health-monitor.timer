@@ -1,0 +1,11 @@
+[Unit]
+Description=Run HotspotForge Health Monitor Every Five Minutes
+
+[Timer]
+OnBootSec=60s
+OnUnitInactiveSec=300s
+AccuracySec=5s
+Unit=hotspotforge-health-monitor.service
+
+[Install]
+WantedBy=timers.target

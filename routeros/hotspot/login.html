@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HotspotForge - Connect</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<main class="card">
+    <div class="brand">HotspotForge</div>
+
+    <h1>Connect to Wi-Fi</h1>
+    <p>Enter your voucher credentials to access the internet.</p>
+
+    $(if error)
+    <div class="error" role="alert">$(error)</div>
+    $(endif)
+
+    <form name="login" action="$(link-login-only)" method="post">
+        <input type="hidden" name="dst" value="$(link-orig)">
+        <input type="hidden" name="popup" value="false">
+
+        <label for="username">Voucher username</label>
+        <input id="username" name="username"
+               type="text" autocomplete="username"
+               autocapitalize="off" spellcheck="false"
+               required>
+
+        <label for="password">Voucher password</label>
+        <input id="password" name="password"
+               type="password"
+               autocomplete="current-password"
+               required>
+
+        <button id="connect" type="submit" disabled>Connect</button>
+    </form>
+
+    <p class="notice" id="security-notice" role="status">
+        A trusted HTTPS connection is required.
+    </p>
+
+    <footer>Powered by HotspotForge</footer>
+</main>
+
+<script src="js/login.js"></script>
+</body>
+</html>

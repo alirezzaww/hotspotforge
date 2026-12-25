@@ -1,0 +1,42 @@
+sql {
+    dialect = "postgresql"
+    driver = "rlm_sql_postgresql"
+
+    server = "127.0.0.1"
+    port = 5432
+    login = "hotspotforge_radius"
+    password = "{{DB_RADIUS_PASSWORD}}"
+
+    radius_db = "hotspotforge"
+
+    acct_table1 = "cafe_accounting.radacct"
+    acct_table2 = "cafe_accounting.radacct"
+
+    authcheck_table = "cafe_radius.radcheck"
+    authreply_table = "cafe_radius.radreply"
+    usergroup_table = "cafe_radius.radusergroup"
+    groupcheck_table = "radgroupcheck"
+    groupreply_table = "radgroupreply"
+    postauth_table = "radpostauth"
+    delete_stale_sessions = no
+    sql_user_name = "%{User-Name}"
+
+    read_groups = no
+    read_profiles = no
+    client_table = "nas"
+    group_attribute = "SQL-Group"
+    read_clients = no
+
+    pool {
+        start = 2
+        min = 1
+        max = 8
+        spare = 2
+        uses = 0
+        lifetime = 0
+        idle_timeout = 60
+        retry_delay = 30
+    }
+
+    $INCLUDE ${modconfdir}/sql/main/postgresql/queries.conf
+}

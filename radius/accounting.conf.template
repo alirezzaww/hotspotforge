@@ -1,0 +1,51 @@
+server cafe_accounting {
+    listen {
+        type = acct
+        ipaddr = {{RADIUS_ACCOUNTING_LISTEN_IP}}
+        port = 1813
+    }
+
+    preacct {
+        acct_unique
+    }
+
+    accounting {
+        update control {
+            Tmp-String-1 := "0"
+        }
+
+        if (&User-Name == "CF-CANARY-P37") {
+            update control {
+                Tmp-String-1 := "1"
+            }
+        }
+        elsif (&User-Name =~ /^CF[0-9]{8}$/) {
+            update control {
+                Tmp-String-1 := "%{sql:SELECT count(*) FROM cafe_radius.admitted_vouchers WHERE username = '%{User-Name}'}"
+            }
+        }
+
+        if (&control:Tmp-String-1 == "1") {
+            if (&Acct-Status-Type == Start || &Acct-Status-Type == Interim-Update || &Acct-Status-Type == Stop) {
+                if (!&Class) {
+                    reject
+                }
+                if (&Acct-Status-Type == Stop) {
+                    if (!&Acct-Input-Octets || !&Acct-Output-Octets) {
+                        reject
+                    }
+                }
+                sql
+            }
+            else {
+                ok
+            }
+        }
+        elsif (&control:Tmp-String-1 == "0") {
+            ok
+        }
+        else {
+            reject
+        }
+    }
+}

@@ -1,0 +1,14 @@
+# HotspotForge - RouterOS 6
+# Fresh dedicated router only
+
+/system identity
+set name="{{ROUTER_NAME}}"
+
+/system clock
+set time-zone-name="{{TIMEZONE}}"
+
+/system ntp client
+set enabled=yes server-dns-names=time.cloudflare.com,time.google.com
+
+/ip dhcp-client
+add interface={{WAN_INTERFACE}} disabled=no

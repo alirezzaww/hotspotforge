@@ -1,0 +1,20 @@
+config setup
+    uniqueids=yes
+
+conn hotspotforge
+    keyexchange=ikev1
+    aggressive=no
+    authby=psk
+    type=transport
+    left=%any
+    leftprotoport=17/1701
+    right=%any
+    rightprotoport=17/%any
+    ike=aes256-sha256-modp2048!
+    esp=aes256-sha256-modp2048!
+    ikelifetime=24h
+    lifetime=30m
+    dpdaction=clear
+    dpddelay=30s
+    rekey=no
+    auto=add

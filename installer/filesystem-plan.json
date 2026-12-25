@@ -1,0 +1,50 @@
+[
+  {
+    "path": "/opt/hotspotforge",
+    "owner": "root",
+    "group": "root",
+    "mode": "0755"
+  },
+  {
+    "path": "/etc/hotspotforge",
+    "owner": "root",
+    "group": "root",
+    "mode": "0755"
+  },
+  {
+    "path": "/etc/hotspotforge/secrets",
+    "owner": "root",
+    "group": "root",
+    "mode": "0711"
+  },
+  {
+    "path": "/etc/hotspotforge/ssh",
+    "owner": "root",
+    "group": "hotspotforge-recovery",
+    "mode": "0750"
+  },
+  {
+    "path": "/var/lib/hotspotforge",
+    "owner": "root",
+    "group": "root",
+    "mode": "0755"
+  },
+  {
+    "path": "/var/lib/hotspotforge/sessions",
+    "owner": "hotspotforge-panel",
+    "group": "hotspotforge-panel",
+    "mode": "0700"
+  },
+  {
+    "path": "/var/lib/hotspotforge-backup",
+    "owner": "hotspotforge-backup",
+    "group": "hotspotforge-backup",
+    "mode": "0700"
+  },
+  {
+    "path": "/var/lib/hotspotforge/panel",
+    "owner": "hotspotforge-panel",
+    "group": "hotspotforge-panel",
+    "mode": "0700"
+  }
+]

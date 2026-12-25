@@ -1,0 +1,13 @@
+# HotspotForge Recovery configuration
+HF_ROUTER_HOST=192.0.2.6
+HF_ROUTER_SSH_USER=hotspotforge
+HF_DB_HOST=127.0.0.1
+HF_DB_PORT=5432
+HF_DB_NAME=hotspotforge
+HF_DB_USER=hotspotforge_recovery
+
+# Safe default: never apply changes automatically
+HF_RECOVERY_APPLY=false
+
+# Must match the RouterOS clock timezone
+HF_ROUTER_TIMEZONE=UTC

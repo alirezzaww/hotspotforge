@@ -1,0 +1,15 @@
+# HotspotForge - Resource and protocol policy
+# RouterOS 6.49.x
+# IPv4-only deployment
+
+# No legacy voucher scripts.
+# No periodic router-side quota scanning.
+# No FastTrack rules.
+# No persistent HotSpot debug logging.
+
+# IPv6 package status must be checked before activation.
+# The installer must refuse IPv4-only activation
+# if IPv6 bypass prevention has not been verified.
+
+# Package changes and reboot require explicit approval.
+# This template does not modify packages or reboot.

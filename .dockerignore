@@ -1,0 +1,7 @@
+**
+!installer/
+!installer/packages.txt
+!tests/
+!tests/integration/
+!tests/integration/*/
+!tests/integration/*/Dockerfile

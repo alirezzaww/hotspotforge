@@ -1,0 +1,26 @@
+[Unit]
+Description=HotspotForge Passive Health Monitor
+After=postgresql.service
+
+[Service]
+Type=oneshot
+User=hotspotforge-monitor
+Group=hotspotforge-monitor
+EnvironmentFile=/etc/hotspotforge/monitor.env
+ExecStart=/usr/bin/python3 /opt/hotspotforge/services/hotspotforge-health-monitor.py
+TimeoutStartSec=120
+Nice=10
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_NETLINK
+CapabilityBoundingSet=
+UMask=0077
+StandardOutput=journal
+StandardError=journal

@@ -1,0 +1,31 @@
+[Unit]
+Description=HotspotForge VPN reconnect evidence collector
+After=postgresql.service xl2tpd.service
+
+[Service]
+Type=simple
+User=hotspotforge-evidence
+Group=hotspotforge-evidence
+SupplementaryGroups=systemd-journal
+WorkingDirectory=/opt/hotspotforge/services
+EnvironmentFile=/etc/hotspotforge/evidence.env
+ExecStart=/usr/bin/python3 /opt/hotspotforge/services/hotspotforge-vpn-evidence.py
+Restart=always
+RestartSec=5s
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+RestrictAddressFamilies=AF_UNIX AF_INET
+CapabilityBoundingSet=
+UMask=0077
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

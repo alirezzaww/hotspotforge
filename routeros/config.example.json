@@ -1,0 +1,28 @@
+{
+    "ROUTER_NAME": "HotspotForge",
+    "TIMEZONE": "Europe/Berlin",
+    "WAN_INTERFACE": "ether1",
+    "WLAN_INTERFACE": "wlan1",
+    "MGMT_PORTS": [
+        "ether2",
+        "ether3",
+        "ether4"
+    ],
+    "MGMT_GATEWAY_CIDR": "192.168.88.1/24",
+    "MGMT_POOL": "192.168.88.100-192.168.88.199",
+    "GUEST_GATEWAY_CIDR": "192.168.90.1/24",
+    "GUEST_POOL": "192.168.90.20-192.168.90.254",
+    "DNS_SERVERS": [
+        "1.1.1.1",
+        "8.8.8.8"
+    ],
+    "ADMIN_SSID": "HotspotForge-Admin",
+    "GUEST_SSID": "HotspotForge-Guest",
+    "WIFI_COUNTRY": "germany",
+    "HOTSPOT_DNS_NAME": "login.example.invalid",
+    "HOTSPOT_CERTIFICATE": "hf-portal-tls",
+    "VPN_SERVER": "203.0.113.10",
+    "VPN_USERNAME": "hotspotforge-router",
+    "ROUTER_VPN_IP": "192.0.2.6",
+    "RADIUS_SERVER_IP": "192.0.2.1"
+}

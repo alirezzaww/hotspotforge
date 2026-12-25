@@ -1,0 +1,81 @@
+server cafe {
+
+    listen {
+        type = auth
+        ipaddr = {{RADIUS_LISTEN_IP}}
+        port = 1812
+    }
+
+    authorize {
+
+        if (!&User-Name || &User-Name !~ /^(CF[0-9]{8}|CF-CANARY-P37)$/) {
+            reject
+        }
+
+        if (&request:CHAP-Password && &request:User-Password) {
+            reject
+        }
+
+        if (!&request:CHAP-Password && !&request:User-Password) {
+            reject
+        }
+
+        chap
+        sql
+        pap
+
+        if (!&control:Cleartext-Password) {
+            reject
+        }
+
+        if (!&reply:Mikrotik-Rate-Limit) {
+            reject
+        }
+
+        if (!&reply:Port-Limit) {
+            reject
+        }
+    }
+
+    authenticate {
+        Auth-Type PAP {
+            pap
+        }
+
+        Auth-Type CHAP {
+            chap
+        }
+    }
+
+
+post-auth {
+
+
+    if (&User-Name =~ /^CF[0-9]{8}$/ && "%{Packet-Src-IP-Address}" == "{{PACKET_SOURCE_IP}}" && &NAS-IP-Address == {{NAS_IP}} && &Acct-Session-Id =~ /^80[0-9a-fA-F]{6}$/) {
+        update control {
+            Tmp-String-0 := "%{sql:SELECT cafe_radius.reserve_reply_recovery('%{User-Name}', '%{Acct-Session-Id}', '{{RECOVERY_CLIENT_IP}}'::inet)}"
+        }
+    }
+    else {
+        update control {
+            Tmp-String-0 := "%{sql:SELECT cafe_radius.reserve_reply('%{User-Name}')}"
+        }
+    }
+
+
+    if (&control:Tmp-String-0 =~ /^([0-9a-f-]{36}):([1-9][0-9]*):([1-9][0-9]*)$/) {
+        update reply {
+            Class := "%{1}"
+            Session-Timeout := "%{2}"
+            Mikrotik-Total-Limit := "%{3}"
+        }
+    }
+    else {
+        reject
+    }
+
+    if (&reply:Session-Timeout > 86400) {
+        reject
+    }
+}
+}

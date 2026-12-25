@@ -1,0 +1,46 @@
+# HotspotForge - Default-deny IPv4 firewall
+# Requires clean configuration and HotSpot integration
+
+/ip firewall filter
+add chain=input action=accept connection-state=established,related comment="HF established input"
+add chain=input action=drop connection-state=invalid
+add chain=input action=accept in-interface=bridgeLocal protocol=udp src-port=68 dst-port=67
+add chain=input action=accept in-interface=bridgeGuest protocol=udp src-port=68 dst-port=67
+add chain=input action=accept in-interface={{WAN_INTERFACE}} protocol=udp src-port=67 dst-port=68
+add chain=input action=accept in-interface=bridgeLocal src-address={{MGMT_SUBNET}}
+add chain=input action=accept in-interface=bridgeGuest protocol=icmp limit=5,10:packet
+add chain=input action=accept in-interface=hf-vpn src-address={{RADIUS_SERVER_IP}} protocol=tcp dst-port=22 comment="HF recovery SSH"
+add chain=input action=accept in-interface=bridgeGuest src-address={{GUEST_SUBNET}} dst-address={{GUEST_GATEWAY}} protocol=udp dst-port=53 comment="HF guest DNS UDP"
+add chain=input action=accept in-interface=bridgeGuest src-address={{GUEST_SUBNET}} dst-address={{GUEST_GATEWAY}} protocol=tcp dst-port=53 comment="HF guest DNS TCP"
+add chain=input action=drop comment="HF default input deny"
+
+add chain=forward action=drop connection-state=invalid
+add chain=forward action=drop in-interface=bridgeGuest dst-address={{RADIUS_SERVER_IP}} comment="HF protect VPS"
+add chain=forward action=drop in-interface=bridgeGuest out-interface=hf-vpn comment="HF block guest VPN access"
+add chain=forward action=drop in-interface=bridgeGuest dst-address={{MGMT_SUBNET}}
+add chain=forward action=drop in-interface=bridgeGuest dst-address=10.0.0.0/8
+add chain=forward action=drop in-interface=bridgeGuest dst-address=172.16.0.0/12
+add chain=forward action=drop in-interface=bridgeGuest dst-address=192.168.0.0/16
+add chain=forward action=accept connection-state=established,related
+add chain=forward action=accept in-interface=bridgeLocal out-interface={{WAN_INTERFACE}} src-address={{MGMT_SUBNET}}
+add chain=forward action=accept in-interface=bridgeGuest out-interface={{WAN_INTERFACE}} src-address={{GUEST_SUBNET}} hotspot=auth
+add chain=forward action=drop comment="HF default forward deny"
+
+/ip firewall nat
+add chain=srcnat action=masquerade out-interface={{WAN_INTERFACE}} src-address={{MGMT_SUBNET}}
+add chain=srcnat action=masquerade out-interface={{WAN_INTERFACE}} src-address={{GUEST_SUBNET}}
+
+/ip service
+set telnet disabled=yes
+set ftp disabled=yes
+set www disabled=yes
+set www-ssl disabled=yes
+set api disabled=yes
+set api-ssl disabled=yes
+set ssh disabled=no address={{MGMT_SUBNET}},{{RADIUS_SERVER_IP}}/32
+set winbox disabled=no address={{MGMT_SUBNET}}
+
+
+# Prevent RADIUS traffic from escaping the VPN.
+/ip firewall filter
+add chain=output action=drop protocol=udp dst-port=1812,1813 out-interface=!hf-vpn comment="HF RADIUS VPN only"

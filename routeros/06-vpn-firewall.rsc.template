@@ -1,0 +1,6 @@
+# HotspotForge - VPN transport enforcement
+
+/ip firewall filter
+add chain=output action=drop protocol=udp dst-port=1701 ipsec-policy=out,none comment="HF prevent unencrypted L2TP"
+
+# Must precede any broad output accept rule.

@@ -1,0 +1,70 @@
+{
+  "database": {
+    "source": "database/",
+    "status": "integration_passed"
+  },
+  "radius": {
+    "source": "radius/",
+    "status": "integration_passed"
+  },
+  "routeros": {
+    "source": "routeros/",
+    "status": "templates_validated"
+  },
+  "captive_portal": {
+    "source": "routeros/hotspot/",
+    "status": "implemented"
+  },
+  "panel": {
+    "source": "panel/",
+    "status": "integration_passed"
+  },
+  "nginx": {
+    "source": "deploy/nginx/",
+    "status": "integration_passed"
+  },
+  "vpn": {
+    "source": "deploy/vpn/",
+    "status": "templates_validated"
+  },
+  "recovery": {
+    "source": "services/hotspotforge-recovery.py",
+    "status": "integration_passed"
+  },
+  "recovery_scanner": {
+    "source": "services/hotspotforge-recovery-scan.py",
+    "status": "integration_passed"
+  },
+  "monitoring": {
+    "source": "services/hotspotforge-health-monitor.py",
+    "status": "unit_tests_passed"
+  },
+  "vpn_evidence": {
+    "source": "services/hotspotforge-vpn-evidence.py",
+    "status": "integration_passed"
+  },
+  "systemd": {
+    "source": "deploy/systemd/",
+    "status": "structural_validation_passed"
+  },
+  "backup": {
+    "source": "services/hotspotforge-backup.py",
+    "status": "integration_passed"
+  },
+  "backup_retention": {
+    "source": "services/hotspotforge-backup-retention.py",
+    "status": "preview_tests_passed"
+  },
+  "configuration_backup": {
+    "source": "services/hotspotforge-config-backup.py",
+    "status": "fixture_tests_passed"
+  },
+  "certificate_renewal": {
+    "source": "deploy/certificates/",
+    "status": "structural_validation_passed"
+  },
+  "installer": {
+    "source": "installer/",
+    "status": "staging_and_rollback_passed"
+  }
+}

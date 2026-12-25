@@ -1,0 +1,15 @@
+# Local database administrator
+local   all             postgres             peer
+
+# HotspotForge application accounts
+host    hotspotforge    hotspotforge_radius   127.0.0.1/32    scram-sha-256
+host    hotspotforge    hotspotforge_panel    127.0.0.1/32    scram-sha-256
+host    hotspotforge    hotspotforge_recovery 127.0.0.1/32    scram-sha-256
+host    hotspotforge    hotspotforge_evidence 127.0.0.1/32    scram-sha-256
+
+host    hotspotforge    hotspotforge_backup 127.0.0.1/32    scram-sha-256
+
+# Deny unmatched connections
+local   all             all                  reject
+host    all             all                  0.0.0.0/0       reject
+host    all             all                  ::/0            reject

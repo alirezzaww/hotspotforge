@@ -1,0 +1,47 @@
+# HotspotForge - Network configuration
+
+/interface bridge
+add name=bridgeGuest
+add name=bridgeLocal
+
+/interface list
+add name=HF-MGMT
+
+/interface list member
+add interface=bridgeLocal list=HF-MGMT
+
+/interface bridge port
+{{MGMT_BRIDGE_PORTS}}
+
+/ip address
+add address={{MGMT_GATEWAY_CIDR}} interface=bridgeLocal
+add address={{GUEST_GATEWAY_CIDR}} interface=bridgeGuest
+
+/ip pool
+add name=hf-admin-pool ranges={{MGMT_POOL}}
+add name=hf-guest-pool ranges={{GUEST_POOL}}
+
+/ip dhcp-server
+add name=hf-admin interface=bridgeLocal address-pool=hf-admin-pool lease-time=1d disabled=no
+add name=hf-guest interface=bridgeGuest address-pool=hf-guest-pool lease-time=1h disabled=no
+
+/ip dhcp-server network
+add address={{MGMT_SUBNET}} gateway={{MGMT_GATEWAY}} dns-server={{DNS_SERVERS}}
+add address={{GUEST_SUBNET}} gateway={{GUEST_GATEWAY}} dns-server={{GUEST_GATEWAY}}
+
+/ip dns
+set servers={{DNS_SERVERS}} allow-remote-requests=yes
+
+/ip neighbor discovery-settings
+set discover-interface-list=HF-MGMT
+
+/tool mac-server
+set allowed-interface-list=HF-MGMT
+
+/tool mac-server mac-winbox
+set allowed-interface-list=HF-MGMT
+
+
+# Resolve the captive portal hostname locally.
+/ip dns static
+add name="{{HOTSPOT_DNS_NAME}}" address={{GUEST_GATEWAY}} ttl=5m

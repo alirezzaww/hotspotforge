@@ -1,0 +1,33 @@
+
+/* Receipt/card formatting is visual only; no user, quota or deadline is changed. */
+@media screen {
+ body.print-page .voucher-grid{margin-inline:auto;justify-content:center;gap:18px}
+ body.print-page .voucher{background:#fff;color:#111}
+}
+@media print {
+ html,body{margin:0!important;padding:0!important;background:#fff!important;color:#000!important}
+ main,.issued{max-width:none!important;margin:0!important;padding:0!important}
+ .voucher,.voucher p,.voucher span,.voucher strong{color:#000!important;background:transparent!important}
+ .voucher{box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}
+ .no-print,.print-help,.copy-button{display:none!important}
+}
+
+body[data-paper="receipt58"] .voucher-grid{display:block;width:58mm;max-width:100%;margin-inline:auto}
+body[data-paper="receipt58"] .voucher{width:100%;padding:5mm;margin:0 auto 5mm;border:1px dashed #aaa;border-radius:0}
+body[data-paper="receipt58"] .voucher-top{display:block;text-align:center;font-size:10px;line-height:1.6}
+body[data-paper="receipt58"] .voucher-top span{display:block}
+body[data-paper="receipt58"] .voucher-top span:first-child{font-size:16px;margin-bottom:5px;font-weight:bold}
+body[data-paper="receipt58"] .voucher-caption{text-align:center;font-size:10px;margin:9px 0}
+body[data-paper="receipt58"] .credential{display:block;text-align:center;padding:5px 0;border-bottom:1px dotted #bbb}
+body[data-paper="receipt58"] .credential span{display:block;font-size:10px}
+body[data-paper="receipt58"] .credential strong{display:block;font-size:16px;line-height:1.45;letter-spacing:.3px}
+body[data-paper="receipt58"] .voucher-instruction{font-size:10px;line-height:1.6;margin-top:8px;padding-top:8px}
+body[data-paper="receipt58"] .portal{font-size:10px;text-align:center;letter-spacing:0;margin:8px 0}
+body[data-paper="receipt58"] .fineprint{font-size:8px;line-height:1.6}
+body[data-paper="receipt58"] .disabled-label{font-size:9px;line-height:1.5;font-weight:bold;border:1px solid #000;padding:3px;margin-top:6px}
+@media print {
+ @page{size:58mm 125mm; margin:5mm}
+ body[data-paper="receipt58"] .voucher-grid{display:block;width:100%;max-width:none}
+ body[data-paper="receipt58"] .voucher{width:100%;padding:0;margin:0;border:0;break-after:page;page-break-after:always}
+ body[data-paper="receipt58"] .voucher:last-child{break-after:auto;page-break-after:auto}
+}

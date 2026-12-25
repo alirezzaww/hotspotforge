@@ -1,0 +1,17 @@
+
+/* Receipt/card formatting is visual only; no user, quota or deadline is changed. */
+@media screen {
+ body.print-page .voucher-grid{margin-inline:auto;justify-content:center;gap:18px}
+ body.print-page .voucher{background:#fff;color:#111}
+}
+@media print {
+ html,body{margin:0!important;padding:0!important;background:#fff!important;color:#000!important}
+ main,.issued{max-width:none!important;margin:0!important;padding:0!important}
+ .voucher,.voucher p,.voucher span,.voucher strong{color:#000!important;background:transparent!important}
+ .voucher{box-shadow:none!important;break-inside:avoid;page-break-inside:avoid}
+ .no-print,.print-help,.copy-button{display:none!important}
+}
+
+body[data-paper="a4"] .voucher-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-width:190mm}
+@media(max-width:680px){body[data-paper="a4"] .voucher-grid{grid-template-columns:1fr}}
+@media print{@page{size:A4;margin:12mm}body[data-paper="a4"] .voucher-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8mm}}

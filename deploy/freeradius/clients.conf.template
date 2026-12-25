@@ -1,0 +1,7 @@
+client hotspotforge_router {
+    ipaddr = {{ROUTER_VPN_IP}}
+    secret = "{{RADIUS_SHARED_SECRET}}"
+    shortname = hotspotforge-router
+    nas_type = mikrotik
+    require_message_authenticator = yes
+}

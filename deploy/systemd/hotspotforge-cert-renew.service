@@ -1,0 +1,13 @@
+[Unit]
+Description=HotspotForge TLS Certificate Renewal
+After=network-online.target nginx.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/certbot renew --quiet --deploy-hook /opt/hotspotforge/deploy/certificates/reload-nginx.sh
+TimeoutStartSec=1800
+UMask=0077
+PrivateTmp=true
+StandardOutput=journal
+StandardError=journal

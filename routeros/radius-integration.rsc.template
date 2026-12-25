@@ -1,0 +1,15 @@
+# HotspotForge RouterOS RADIUS integration
+# DEVELOPMENT TEMPLATE ONLY - DO NOT IMPORT ON A LIVE ROUTER
+# Requires an existing HotSpot and a secured RADIUS transport.
+# RouterOS 6.49.x target; not yet integration-tested.
+
+# Configure a RADIUS client for HotSpot authentication.
+# The shared secret must be supplied securely at deployment.
+# Do not store production secrets in this repository.
+
+/radius
+add service=hotspot address={{RADIUS_SERVER_IP}} src-address={{ROUTER_VPN_IP}} secret="{{RADIUS_SHARED_SECRET}}" authentication-port=1812 accounting-port=1813 timeout=3s
+
+# Enable RADIUS authentication and accounting on the existing HotSpot profile.
+/ip hotspot profile
+set [find name="{{HOTSPOT_PROFILE}}"] use-radius=yes radius-accounting=yes radius-interim-update=5m
