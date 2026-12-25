@@ -1,3 +1,4 @@
+from environment import SERVICES as ENVIRONMENT_SERVICES
 from deploy_files import FILES
 from deploy_application import inventory
 
@@ -20,7 +21,7 @@ def expected_inventory():
     for source, target, mode in inventory():
         add(target, "root", mode)
 
-    for name in ("backup", "evidence", "monitor", "recovery"):
+    for name in ENVIRONMENT_SERVICES:
         add(
             "etc/hotspotforge/" + name + ".env",
             "root",

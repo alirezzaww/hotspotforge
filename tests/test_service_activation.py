@@ -37,6 +37,45 @@ class ActivationTests(unittest.TestCase):
             ["systemctl", "daemon-reload"]
         )
 
+    def test_vpn_guard_priority(self):
+        self.assertEqual(
+            CORE_SERVICES[0],
+            "hotspotforge-vpn-guard.service"
+        )
+
+        self.assertLess(
+            CORE_SERVICES.index("strongswan-starter.service"),
+            CORE_SERVICES.index("xl2tpd.service")
+        )
+
+    def test_vpn_guard_failure_blocks_services(self):
+        calls = []
+
+        with self.assertRaises(RuntimeError):
+            activate(
+                calls.append,
+                lambda unit: False,
+                ready=True,
+                is_active=lambda unit: False
+            )
+
+        started = [
+            call[2] for call in calls
+            if call[1] == "start"
+        ]
+
+        self.assertEqual(
+            started,
+            ["hotspotforge-vpn-guard.service"]
+        )
+
+        stopped = [
+            call[2] for call in calls
+            if call[1] == "stop"
+        ]
+
+        self.assertEqual(stopped, started)
+
     def test_prerequisites(self):
         calls = []
 
@@ -66,7 +105,7 @@ class ActivationTests(unittest.TestCase):
 
         self.assertEqual(
             stopped,
-            list(reversed(CORE_SERVICES[:4]))
+            list(reversed(CORE_SERVICES[:CORE_SERVICES.index("freeradius.service") + 1]))
         )
 
         self.assertNotIn(

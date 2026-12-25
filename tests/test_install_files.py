@@ -53,7 +53,22 @@ class InstallFilesTests(unittest.TestCase):
             self.bundle, self.root, self.backup
         )
 
-        self.assertEqual(count, 58)
+        self.assertEqual(count, len(self.inventory))
+
+        required = {
+            "opt/hotspotforge/services/hotspotforge-vpn-guard.py",
+            "opt/hotspotforge/services/vpn_guard_policy.py",
+            "etc/systemd/system/hotspotforge-vpn-guard.service",
+            "etc/systemd/system/strongswan-starter.service.d/10-hotspotforge-guard.conf",
+            "etc/systemd/system/xl2tpd.service.d/10-hotspotforge-guard.conf",
+            "etc/systemd/system/freeradius.service.d/10-hotspotforge-guard.conf",
+            "etc/hotspotforge/vpn-guard.env",
+        }
+
+        self.assertTrue(required.issubset(self.inventory))
+
+        for name in required:
+            self.assertTrue((self.root / name).is_file())
 
         for name, metadata in self.inventory.items():
             path = self.root / name

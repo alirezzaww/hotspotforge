@@ -14,11 +14,20 @@ The workflow performs:
 3. Ubuntu test image build.
 4. Core end-to-end integration tests.
 5. Transactional deployment and rollback checks.
+6. Isolated VPN Guard runtime tests.
 
 The core integration container runs without external
 network access and is removed when execution ends.
 
 Docker image builds require network access.
+
+## VPN Guard tests
+
+The isolated Linux tests verify atomic failure handling,
+chain installation, SSH rule preservation, idempotency
+and rejection of conflicting firewall configurations.
+
+They do not modify the host firewall or validate live VPN traffic.
 
 ## Database-only lab
 

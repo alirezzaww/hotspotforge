@@ -32,9 +32,19 @@ External access to TCP port 5432 must be blocked.
 
 ## Current status
 
-The firewall template is not an executable installer.
+The installer, VPS renderer and runtime share a central
+policy in `services/vpn_guard_policy.py`.
 
-The guard chain must be explicitly connected to INPUT.
+The generated restore file creates the guard chain and
+inserts its jump at the beginning of INPUT.
+
+The runtime uses atomic iptables-restore with --noflush.
+Repeated execution preserves a matching configuration.
+Conflicting configurations are rejected without mutation.
+
+These behaviors passed isolated Linux integration tests.
+The runtime remains restricted to the Docker test environment.
+The transactional installer still applies rules individually.
 
 Existing firewall compatibility, IPv6 protection,
 outbound IPsec enforcement and runtime behavior

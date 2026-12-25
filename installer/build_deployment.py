@@ -1,3 +1,4 @@
+from environment import SERVICES as ENVIRONMENT_SERVICES
 import os
 import shutil
 import tempfile
@@ -59,9 +60,7 @@ def build(staging, destination, admin_password):
                 target, "root", mode
             )
 
-        for name in (
-            "backup", "evidence", "monitor", "recovery"
-        ):
+        for name in ENVIRONMENT_SERVICES:
             copy(
                 staging / "environment" / (name + ".env"),
                 "etc/hotspotforge/" + name + ".env",

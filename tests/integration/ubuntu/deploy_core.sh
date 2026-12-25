@@ -45,7 +45,7 @@ for user in ACCOUNTS:
             "--shell", "/usr/sbin/nologin", user
         ], check=True)
 
-assert apply_bundle_ownership("/tmp/hf-deployment") == 58
+assert apply_bundle_ownership("/tmp/hf-deployment") == 65
 assert apply_directories("/tmp/hf-deployment") == 8
 PY
 

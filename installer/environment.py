@@ -7,6 +7,7 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[1]
 
 SERVICES = (
+    "vpn-guard",
     "backup",
     "evidence",
     "monitor",

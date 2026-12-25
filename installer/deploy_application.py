@@ -5,6 +5,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 SERVICES = (
+    "hotspotforge-vpn-guard.py",
+    "vpn_guard_policy.py",
     "hotspotforge-backup-retention.py",
     "hotspotforge-backup.py",
     "hotspotforge-config-backup.py",
@@ -19,6 +21,10 @@ SERVICES = (
 )
 
 UNITS = (
+    "hotspotforge-vpn-guard.service",
+    "strongswan-starter.service.d/10-hotspotforge-guard.conf",
+    "xl2tpd.service.d/10-hotspotforge-guard.conf",
+    "freeradius.service.d/10-hotspotforge-guard.conf",
     "hotspotforge-backup.service",
     "hotspotforge-backup.timer",
     "hotspotforge-cert-renew.service",

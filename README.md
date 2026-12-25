@@ -22,6 +22,7 @@ small businesses that need controlled guest internet access.
 - Web-based staff management panel
 - MikroTik RouterOS configuration templates
 - IPsec/L2TP VPN configuration templates
+- Shared VPN firewall policy and atomic guard runtime
 - Health monitoring and VPN evidence collection
 - Database backup and retention tools
 - Deployment bundle generation
@@ -84,13 +85,16 @@ Verified development results:
 
 | Component | Status |
 | --- | --- |
-| Python unit tests | 134 passed |
+| Python unit tests | 146 passed |
 | PostgreSQL integration | Passed in lab |
 | FreeRADIUS authentication | Passed in lab |
 | RADIUS accounting | Passed in lab |
 | PHP management panel | Passed in lab |
 | HTTPS configuration | Passed in lab |
 | Transactional rollback | Passed in lab |
+| Managed deployment files | 65 verified in lab |
+| VPN firewall guard | Passed in isolated Linux lab |
+| Systemd unit structure | Validated |
 | Full Lab workflow | Passed locally |
 | Physical RouterOS deployment | Pending |
 | Live IPsec/L2TP integration | Pending |
@@ -104,7 +108,7 @@ Verified development results:
 | radius/ | RADIUS integration components |
 | routeros/ | Router configuration and captive portal |
 | panel/ | Staff management interface |
-| services/ | Recovery, monitoring and backup |
+| services/ | Firewall guard, recovery, monitoring and backup |
 | deploy/ | Server configuration templates |
 | installer/ | Deployment generation and lifecycle tools |
 | checks/ | Configuration validation and offline checks |
@@ -148,7 +152,7 @@ See [Contributing Guide](CONTRIBUTING.md).
 - [x] Recovery and monitoring components
 - [x] Transactional rollback testing
 - [x] One-command integration lab
-- [ ] Continuous integration
+- [x] Continuous integration
 - [ ] Physical RouterOS compatibility testing
 - [ ] Live VPN and systemd validation
 - [ ] Supported production installer
