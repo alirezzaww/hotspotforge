@@ -1,4 +1,23 @@
 'use strict';
+
+const isPersian = document.documentElement.lang === 'fa';
+const messages = {
+    issuing: isPersian
+        ? 'در حال صدور…'
+        : 'Issuing vouchers...',
+    issue: isPersian
+        ? 'صدور کارت اینترنت'
+        : 'Issue vouchers',
+    copied: isPersian
+        ? 'نام کاربری و رمز کپی شد.'
+        : 'Username and password copied.',
+    copyFailed: isPersian
+        ? 'کپی خودکار ممکن نیست؛ نام و رمز روی کارت را انتخاب و کپی کنید.'
+        : 'Automatic copying failed. Copy the credentials manually.',
+    printFailed: isPersian
+        ? 'قالب چاپ بارگذاری نشد؛ صفحه را تازه کنید.'
+        : 'Print stylesheet failed to load. Refresh the page.',
+};
 const search = document.querySelector('#search');
 const filter = document.querySelector('#filter');
 function filterCards() {
@@ -17,7 +36,7 @@ function filterCards() {
 if (search) search.addEventListener('input', filterCards);
 if (filter) filter.addEventListener('change', () => {
   if (filter.dataset.history !== '1' && ['all','ended'].includes(filter.value)) {
-    const url = new URL('/cafe.php', location.origin);
+    const url = new URL('/cafe-pilot.php', location.origin);
     url.searchParams.set('history','1');
     location.assign(url.href);
     return;
@@ -32,19 +51,19 @@ const issue = document.querySelector('#issue-form');
 if (issue) issue.addEventListener('submit', () => {
   const button = issue.querySelector('button[type="submit"]');
   button.disabled = true;
-  button.textContent = 'در حال صدور…';
+  button.textContent = messages.issuing;
 });
 window.addEventListener('pageshow', () => {
   const button = document.querySelector('#issue-form button[type="submit"]');
-  if (button && !document.querySelector('#quantity').disabled) { button.disabled = false; button.textContent = 'صدور کارت اینترنت'; }
+  if (button && !document.querySelector('#quantity').disabled) { button.disabled = false; button.textContent = messages.issue; }
 });
 document.querySelectorAll('[data-print]').forEach(button => button.addEventListener('click', () => window.print()));
 document.querySelectorAll('[data-copy]').forEach(button => button.addEventListener('click', async () => {
   const toast = document.querySelector('#toast');
   try {
     await navigator.clipboard.writeText(button.dataset.copy);
-    toast.textContent = 'نام کاربری و رمز کپی شد.';
-  } catch { toast.textContent = 'کپی خودکار ممکن نیست؛ نام و رمز روی کارت را انتخاب و کپی کنید.'; }
+    toast.textContent = messages.copied;
+  } catch { toast.textContent = messages.copyFailed; }
   toast.hidden = false;
   setTimeout(() => { toast.hidden = true; }, 3500);
 }));
@@ -65,7 +84,7 @@ if (paperSelect) {
       style.onload = () => { buttons.forEach(button => { button.disabled = false; }); };
       style.onerror = () => {
         const toast = document.querySelector('#toast');
-        toast.textContent = 'قالب چاپ بارگذاری نشد؛ صفحه را تازه کنید.';
+        toast.textContent = messages.printFailed;
         toast.hidden = false;
       };
       style.setAttribute('href', href);

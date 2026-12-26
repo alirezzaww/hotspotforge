@@ -47,7 +47,7 @@ with tempfile.TemporaryDirectory() as tmp:
         (destination / "deployment-manifest.json").read_text()
     )
 
-    assert len(manifest) == 65
+    assert len(manifest) == 67
 
     for target, info in manifest.items():
         path = destination / target
@@ -69,7 +69,7 @@ with tempfile.TemporaryDirectory() as tmp:
         set(manifest) | {"deployment-manifest.json"}
     )
 
-    print("PASS: All 65 managed files verified")
+    print("PASS: All 67 managed files verified")
     print("PASS: Deployment inventory complete")
 
     admin = destination / "etc/hotspotforge/secrets/admin.hash"

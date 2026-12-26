@@ -45,7 +45,7 @@ for user in ACCOUNTS:
             "--shell", "/usr/sbin/nologin", user
         ], check=True)
 
-assert apply_bundle_ownership("/tmp/hf-deployment") == 65
+assert apply_bundle_ownership("/tmp/hf-deployment") == 67
 assert apply_directories("/tmp/hf-deployment") == 8
 PY
 
@@ -161,6 +161,28 @@ for name in [
     path.write_text(content)
 PY
 
+
+if [[ "${HF_DEMO:-}" == "1" ]]; then
+    python3 - <<'PY_RADIUS'
+from pathlib import Path
+import re
+
+path = Path("/etc/freeradius/3.0/clients.conf")
+
+content, count = re.subn(
+    r"(?m)^(\s*ipaddr\s*=\s*)192\.0\.2\.6\s*$",
+    r"\g<1>127.0.0.1",
+    path.read_text()
+)
+
+assert count == 1
+
+path.write_text(content)
+
+print("PASS: Local RADIUS simulator configured")
+PY_RADIUS
+fi
+
 echo "=== 5. FreeRADIUS ==="
 
 BASE=/etc/freeradius/3.0
@@ -199,10 +221,16 @@ install -d -o hotspotforge-panel \
 
 install -d -m 700 /etc/hotspotforge/tls
 
+TLS_SAN="DNS:panel.hotspotforge.test"
+
+if [[ "${HF_DEMO:-}" == "1" ]]; then
+    TLS_SAN="${TLS_SAN},DNS:localhost,IP:127.0.0.1"
+fi
+
 openssl req -x509 -newkey rsa:2048 \
     -nodes -days 1 \
     -subj "/CN=panel.hotspotforge.test" \
-    -addext "subjectAltName=DNS:panel.hotspotforge.test" \
+    -addext "subjectAltName=${TLS_SAN}" \
     -keyout /etc/hotspotforge/tls/panel.key \
     -out /etc/hotspotforge/tls/panel.crt \
     >/tmp/hf-tls.log 2>&1
@@ -216,6 +244,11 @@ ln -sfn ../sites-available/hotspotforge \
     /etc/nginx/sites-enabled/hotspotforge
 
 nginx -t
+if [[ "${HF_DEMO:-}" == "1" ]]; then
+    echo >> /etc/php/8.1/fpm/pool.d/hotspotforge.conf
+    echo 'env[HF_DEMO] = 1' >> /etc/php/8.1/fpm/pool.d/hotspotforge.conf
+fi
+
 php-fpm8.1 -t
 
 php-fpm8.1 -D

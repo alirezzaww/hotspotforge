@@ -24,6 +24,7 @@ server {
     add_header Referrer-Policy no-referrer always;
 
     location = / {
+        absolute_redirect off;
         return 302 /login.php;
     }
 

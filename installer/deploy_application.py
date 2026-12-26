@@ -40,6 +40,8 @@ UNITS = (
 
 PANEL = (
     "auth.php",
+    "settings.php",
+    "translations.php",
     "login.php",
     "rate_limit.php",
     "cafe-pilot.php",
