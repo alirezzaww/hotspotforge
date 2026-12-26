@@ -94,7 +94,7 @@ with tempfile.TemporaryDirectory() as temporary:
             approved=set(inspect_targets(root)["package_files"]),
             apply_ownership=True,
             transaction=tx
-        ) == 65
+        ) == 67
 
     def directories(tx):
         assert install_directories(tx, root) == 8

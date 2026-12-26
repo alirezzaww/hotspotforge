@@ -41,3 +41,9 @@ env[HF_DB_PASSWORD_FILE] = /etc/hotspotforge/secrets/hotspotforge_panel.password
 env[HF_ADMIN_PASSWORD_HASH_FILE] = /etc/hotspotforge/secrets/admin.hash
 env[HF_RATE_SECRET_FILE] = /etc/hotspotforge/secrets/rate.key
 env[HF_RATE_DB_PATH] = /var/lib/hotspotforge/panel/rate.sqlite
+env[HF_PANEL_TIMEZONE] = UTC
+env[HF_PANEL_LANGUAGE] = en
+env[HF_PANEL_BRAND] = HotspotForge
+env[HF_PANEL_SSID] = HotspotForge-Guest
+
+env[HF_PANEL_PORTAL] = https://login.example.invalid

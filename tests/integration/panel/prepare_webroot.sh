@@ -7,7 +7,7 @@ DEST="${1:?Temporary webroot required}"
 
 mkdir -p "$DEST/cafe-assets"
 
-for file in auth.php login.php rate_limit.php cafe-pilot.php; do
+for file in auth.php settings.php translations.php login.php rate_limit.php cafe-pilot.php; do
     cp "$ROOT/panel/$file" "$DEST/$file"
 done
 
